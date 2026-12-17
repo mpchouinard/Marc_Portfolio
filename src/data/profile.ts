@@ -14,9 +14,7 @@ export const profile = {
   phone: "(508) 332-6836",
   links: {
     github: "https://github.com/mpchouinard",
-    // TODO(marc): paste your LinkedIn URL, the resume links it but the PDF
-    // stores it as an unresolvable relative link.
-    linkedin: "",
+    linkedin: "https://www.linkedin.com/in/marc-godbout-chouinard-82a3a929a",
   },
   // Every clause here is verifiable from the resume or the repos this site
   // links to. Lead with the research, because that is the differentiator.
@@ -32,11 +30,14 @@ export const education = [
     end: "2027-05",
     expected: true,
     honors: [
-      "GPA 3.90 / 4.0",
+      "GPA 3.87 / 4.0",
       "Dean's List (2023 – present)",
       "Presidential Scholarship",
     ],
     coursework: [
+      "Deep Neural Networks",
+      "NLP",
+      "Data Mining",
       "Software Engineering",
       "Machine Learning",
       "Intro to AI",
@@ -53,14 +54,36 @@ export const education = [
 
 export const experience = [
   {
-    title: "RAG Model Researcher",
+    title: "Software Engineer, Agent Architecture, Sponsored Team",
+    org: "Microsoft (Intune)",
+    start: "2026-08",
+    end: null, // present
+    // Work is under NDA. Keep these exactly as vague as the resume is.
+    bullets: [
+      "Building a graph-based AI agent that explains the causes behind device-management events in Intune.",
+      "Built the agent's ReAct tool-calling loop in Python, with registry-generated tool schemas, tool dispatch, result truncation to control context size, and full transcript logging for benchmarking.",
+      "Designed the loop to be model-agnostic so LLM backends can be swapped, and scoped the cloud deployment and API access needed to run the agent unattended.",
+    ],
+  },
+  {
+    title: "Undergraduate Researcher, Medical RAG",
     org: "Worcester Polytechnic Institute",
-    start: "2026-01",
+    start: "2026-03",
     end: null, // present
     bullets: [
-      "Worked with PhD students assessing medical Retrieval-Augmented Generation (RAG) systems for accuracy and reliability.",
-      "Built and ran benchmarking workflows through SCT-Bench and a PubMed-based medical corpus from Hugging Face.",
-      "Executed large-scale benchmarking jobs for medical RAG systems on WPI's Turing ARC cluster with Slurm.",
+      "Collaborated with PhD students to assess medical Retrieval-Augmented Generation (RAG) systems.",
+      "Designed and benchmarked three retrieval systems (TF-IDF, BM25, graph-based) on 150K medical documents.",
+      "Ran and assessed 200K+ retrieval evaluations end-to-end on WPI's Turing ARC cluster via Slurm.",
+    ],
+  },
+  {
+    title: "Software Programming Instructor",
+    org: "Code Ninjas",
+    start: "2026-06",
+    end: null, // present
+    bullets: [
+      "Teach programming (block coding, C#, JavaScript) to students ages 5 to 14 as they build their own video games.",
+      "Translate software concepts into terms that learners across a wide range of ages and skill levels can apply.",
     ],
   },
   {
@@ -77,39 +100,36 @@ export const experience = [
   {
     title: "Research & Strategy Consultant",
     org: "Appalachian Mountain Club",
-    start: "2025-01",
-    end: "2025-12",
+    start: "2025-08",
+    end: "2025-10",
     bullets: [
       "Developed user stories and end-to-end stakeholder analysis of the Appalachian Mountain Club.",
       "Facilitated guided interviews and meetings with stakeholders at every level, from executive leadership through to staff and customers.",
       "Collaborated within a fast-moving Agile environment with strict report and deliverable deadlines.",
     ],
   },
-  {
-    title: "Code Sensei",
-    org: "Code Ninjas",
-    start: "2024-01",
-    end: null,
-    // TODO(marc): 2-3 real bullets. What ages do you teach, which languages,
-    // roughly how many students? Deliberately EMPTY until you supply them:
-    // the previous placeholder ("teaching programming fundamentals to
-    // students") was invented copy and was shipping to the live page, which
-    // CLAUDE.md §3 forbids. An empty role renders as title + dates only.
-    bullets: [] as string[],
-  },
 ] as const;
 
 export const skills = {
-  languages: ["Python", "Java", "TypeScript", "C", "C++", "C#", "SQL", "Assembly", "Bash", "HTML", "CSS"],
+  languages: ["Python", "Java", "TypeScript", "C", "C++", "C#", "SQL", "KQL", "Assembly", "Bash", "HTML", "CSS"],
+  ml: [
+    "LoRA/QLoRA fine-tuning",
+    "RAG (BM25, TF-IDF)",
+    "ReAct agents",
+    "ESM-2",
+    "Recommender systems",
+  ],
   frameworks: [
     "PyTorch",
     "Hugging Face",
+    "PEFT",
     "scikit-learn",
     "LightGBM",
     "FastAPI",
     "Flask",
     "React",
     "Next.js",
+    "Pandas",
     "SQLAlchemy",
     "Flask-Migrate",
     "pytest",
@@ -124,6 +144,9 @@ export const skills = {
     "GitHub",
     "Docker",
     "AWS (EC2, RDS)",
+    "Azure AI Foundry",
+    "Microsoft Graph",
+    "Claude API",
     "Slurm",
     "PostgreSQL",
     "Linux",

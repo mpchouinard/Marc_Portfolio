@@ -155,7 +155,7 @@ that the work is real; almost no portfolio has them.
   education and experience. It drives the About page, structured data and the
   resume PDF. Never retype any of it as literal copy in a component.
 - Resume-vs-context discrepancies resolved in favor of the **resume PDF**:
-  GPA is **3.90**, degree is **BS Computer Science + MS Artificial Intelligence**.
+  GPA is **3.87** (transcript, Dec 2026), degree is **BS Computer Science + MS Artificial Intelligence**.
 
 ---
 

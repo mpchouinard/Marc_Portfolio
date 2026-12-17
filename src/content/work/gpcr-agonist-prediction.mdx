@@ -1,0 +1,79 @@
+---
+title: "GPCR Peptide Agonist Prediction"
+kind: coursework
+period:
+  start: 2026-11-09
+  end: 2026-12-10
+status: complete
+role: "team of 4"
+affiliation: "WPI CS/DS 541, Deep Neural Networks"
+collaborators: ["Nathan Fass", "Andrey Sargsyan", "Joseph DiPietro"]
+domains: ["protein-ml", "bioinformatics", "imbalanced-classification"]
+methods: ["protein-language-models", "cross-attention", "focal-loss", "grouped-cross-validation"]
+stack: ["python", "pytorch", "esm-2", "huggingface", "alphafold2", "slurm"]
+results:
+  - metric: "mAP, 108K-parameter MLP on AlphaFold2 features"
+    dataset: "orphan GPCR receptor-peptide pairs, family held-out CV"
+    value: 0.434
+    baseline: 0.45
+  - metric: "mAP, hybrid model"
+    dataset: "orphan GPCR receptor-peptide pairs, family held-out CV"
+    value: 0.454
+    baseline: 0.45
+artifacts:
+  - type: repo
+    url: "https://github.com/mpchouinard/DL_FinalProject"
+    label: "Source on GitHub"
+summary: "Team project predicting which peptides activate orphan GPCRs. A small MLP on AlphaFold2 features recovered 96% of the published DeorphaNN result without a graph network."
+featured: true
+---
+
+import ResultsTable from "../../components/ResultsTable.astro";
+import ArtifactList from "../../components/ArtifactList.astro";
+
+## Problem
+
+Orphan G protein-coupled receptors are receptors whose activating molecules
+are unknown. Testing every candidate peptide in the lab is slow, so the
+question is whether a model can rank which peptides are likely to activate a
+given receptor. The published DeorphaNN model answers this with a graph
+network over AlphaFold2 structure. This project asks how much of that result
+comes from the graph network and how much from the features underneath it.
+
+## Data
+
+- **Pairs:** 22,035 receptor-peptide pairs, every one of 65 receptors tested against every one of 339 peptides
+- **Positives:** 457 agonists, about 2% of pairs, so roughly 47 negatives for every positive
+- **Sequences:** taken from the DeorphaNN release on Hugging Face, with receptors and peptides read from the PDB files
+- **Splits:** 10-fold cross-validation that holds out whole receptor families, so a model is never scored on a close relative of a receptor it trained on
+
+## Approach
+
+Two families of models, compared on the same folds:
+
+- **Sequence models:** ESM-2 embeddings for the receptor and the peptide, joined with cross-attention, trained with focal and weighted losses to cope with the class imbalance
+- **Structure feature models:** a 108K-parameter MLP on AlphaFold2 features, with no graph network
+- **Hybrid:** AlphaFold2 edge features combined with MINT joint receptor-peptide embeddings
+
+Models were scored with mean average precision (mAP) and compared with
+shuffled label controls, so a result only counts if it beats a model that has
+nothing real to learn from.
+
+## Experiments
+
+<ResultsTable results={frontmatter.results} />
+
+The baseline in both rows is the published DeorphaNN result of 0.45 mAP. The
+small MLP reached 0.434, about 96% of it, and the hybrid model matched it at
+0.454.
+
+## What didn't work
+
+Sequence alone was not enough to match the structure models. The ESM-2
+cross-attention models did learn real signal, at 3.5 to 4x the mAP of the
+shuffled controls, but they stayed well below the models that used
+AlphaFold2 features.
+
+## Artifacts
+
+<ArtifactList artifacts={frontmatter.artifacts} />

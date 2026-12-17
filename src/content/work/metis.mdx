@@ -1,22 +1,22 @@
 ---
-title: "Model Builder"
+title: "Metis"
 kind: personal
 period:
   start: 2026-07-14
 status: ongoing
-role: "contributor, ongoing collaboration"
+role: "co-builder, front and back end"
 affiliation: "with Joe DiPietro (WPI)"
 collaborators: ["Joe DiPietro"]
 domains: ["tabular", "automl", "llm-systems"]
 methods: ["tool-use-orchestration", "methodology-registry", "gradient-boosting", "ensembling"]
-stack: ["python", "fastapi", "uvicorn", "sqlite", "sqlalchemy", "pandas", "scikit-learn", "lightgbm", "xgboost", "prophet", "nextjs", "react", "typescript", "tailwind", "anthropic-api"]
+stack: ["python", "fastapi", "uvicorn", "sqlite", "sqlalchemy", "pandas", "scikit-learn", "lightgbm", "xgboost", "prophet", "nextjs", "react", "typescript", "tailwind", "claude-api"]
 results: []
 artifacts:
   - type: repo
     url: "https://github.com/Jdipietro3/model-builder-service"
     label: "Source on GitHub"
-featured: false
-summary: "Chat-driven ML training where an LLM picks the methodology and hand-written sklearn/LightGBM code does the training."
+featured: true
+summary: "Turns a CSV and a plain-language goal into a trained, evaluated, deployable model for non-experts. An LLM picks the method and hand-written code trains it."
 ---
 
 import ResultsTable from "../../components/ResultsTable.astro";
@@ -30,9 +30,11 @@ what "good" even looks like for this target. Existing AutoML tools mostly assume
 that framing is already done. You arrive knowing the task type and the target
 column. The tool searches hyperparameters from there.
 
-Model Builder targets the step before that. You upload a CSV and describe the goal in
+Metis targets the step before that. You upload a CSV and describe the goal in
 plain language. The system does the triage a senior ML engineer would do:
 interpret the problem, pick an approach and explain why.
+
+Metis was presented at WPI Demo Day 2026.
 
 ## Data
 
@@ -65,6 +67,10 @@ The backend is FastAPI with SSE streaming so reasoning arrives incrementally
 rather than as a wall of text after a delay. The frontend is a Next.js chat UI
 that renders structured cards for the data profile, the proposed plan and the
 results, instead of a bare chat transcript.
+
+Results are checked before they are recommended. Every model is compared
+against a baseline, and accuracy on imbalanced data is flagged when it is
+misleading.
 
 Every completed run emits a bundle: the fitted model, a standalone `train.py`
 that reproduces the training end to end and a FastAPI inference stub. The
